@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables */
+:root {
+  /* Background Colors */
+  --color-background: #0a0514; /* dark-purple-black */
+  --color-foreground: #ffffff; /* white */
+  
+  /* Primary Colors */
+  --color-primary: #ff6b9d; /* soft-rose-pink */
+  --color-primary-foreground: #ffffff; /* white */
+  
+  /* Secondary Colors */
+  --color-secondary: #d4af37; /* warm-gold */
+  --color-secondary-foreground: #0a0514; /* dark-purple-black */
+  
+  /* Accent Colors */
+  --color-accent: #c8a2e8; /* soft-lavender */
+  --color-accent-foreground: #ffffff; /* white */
+  
+  /* Muted Colors */
+  --color-muted: #1a1625; /* dark-purple-gray */
+  --color-muted-foreground: #a8a0b8; /* light-purple-gray */
+  
+  /* UI Colors */
+  --color-border: rgba(255, 255, 255, 0.1); /* white/10 */
+  --color-input: rgba(255, 255, 255, 0.05); /* white/5 */
+  --color-ring: #ff6b9d; /* soft-rose-pink */
+  
+  /* Card Colors */
+  --color-card: rgba(26, 22, 37, 0.8); /* dark-purple-gray/80 */
+  --color-card-foreground: #ffffff; /* white */
+  
+  /* Popover Colors */
+  --color-popover: #1a1625; /* dark-purple-gray */
+  --color-popover-foreground: #ffffff; /* white */
+  
+  /* Status Colors */
+  --color-success: #10b981; /* emerald-500 */
+  --color-success-foreground: #ffffff; /* white */
+  
+  --color-warning: #f59e0b; /* amber-500 */
+  --color-warning-foreground: #ffffff; /* white */
+  
+  --color-error: #ef4444; /* red-500 */
+  --color-error-foreground: #ffffff; /* white */
+  
+  --color-destructive: #ef4444; /* red-500 */
+  --color-destructive-foreground: #ffffff; /* white */
+  
+  /* Glow Effects */
+  --color-glow-pink: rgba(255, 107, 157, 0.3); /* pink/30 */
+  --color-glow-lavender: rgba(200, 162, 232, 0.2); /* lavender/20 */
+  --color-glow-gold: rgba(212, 175, 55, 0.2); /* gold/20 */
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Smooth Scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+/* Animations */
+@layer utilities {
+  /* Fade In Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Fade In Up Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Shimmer Animation */
+  @keyframes shimmer {
+    from {
+      background-position: 0% 0%;
+    }
+    to {
+      background-position: 200% 0%;
+    }
+  }
+  
+  /* Float Animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  /* Pulse Glow Animation */
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 20px var(--color-glow-pink);
+    }
+    50% {
+      box-shadow: 0 0 40px var(--color-glow-pink), 0 0 60px var(--color-glow-lavender);
+    }
+  }
+  
+  /* Heart Beat Animation */
+  @keyframes heartbeat {
+    0%, 100% {
+      transform: scale(1);
+    }
+    25% {
+      transform: scale(1.1);
+    }
+    50% {
+      transform: scale(1);
+    }
+    75% {
+      transform: scale(1.05);
+    }
+  }
+  
+  /* Typewriter Animation */
+  @keyframes typewriter {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+  
+  @keyframes blinkCursor {
+    from, to {
+      border-color: transparent;
+    }
+    50% {
+      border-color: var(--color-primary);
+    }
+  }
+  
+  /* Particle Float Animation */
+  @keyframes particleFloat {
+    0% {
+      transform: translateY(100vh) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(100px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  
+  /* Confetti Fall Animation */
+  @keyframes confettiFall {
+    0% {
+      transform: translateY(-100vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+  
+  /* Scale In Animation */
+  @keyframes scaleIn {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  /* Reveal Animation Classes */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Animation Utility Classes */
+  .animate-fade-in {
+    animation: fadeIn 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  
+  .animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  
+  .animate-typewriter {
+    overflow: hidden;
+    border-right: 2px solid var(--color-primary);
+    white-space: nowrap;
+    animation: typewriter 4s steps(40, end) forwards,
+               blinkCursor 0.75s step-end infinite;
+  }
+  
+  .animate-particle-float {
+    animation: particleFloat 15s linear infinite;
+  }
+  
+  .animate-confetti-fall {
+    animation: confettiFall 3s ease-in forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+}
+
+/* Glassmorphism */
+@layer components {
+  .glass {
+    background: rgba(26, 22, 37, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+  }
+  
+  .glass-strong {
+    background: rgba(26, 22, 37, 0.7);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--color-border);
+  }
+}
+
+/* Gradient Text */
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-text-gold {
+    background: linear-gradient(135deg, var(--color-secondary), #f4d03f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Glow Effects */
+@layer utilities {
+  .glow-pink {
+    box-shadow: 0 0 20px var(--color-glow-pink);
+  }
+  
+  .glow-lavender {
+    box-shadow: 0 0 20px var(--color-glow-lavender);
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 20px var(--color-glow-gold);
+  }
+  
+  .glow-primary {
+    box-shadow: 0 0 30px var(--color-primary);
+  }
+}
+
+/* Grain Texture Overlay */
+@layer utilities {
+  .grain-overlay {
+    position: relative;
+  }
+  
+  .grain-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  }
+}
+
+/* Parallax Effect */
+@layer utilities {
+  .parallax {
+    transition: transform 0.1s ease-out;
+  }
+}
